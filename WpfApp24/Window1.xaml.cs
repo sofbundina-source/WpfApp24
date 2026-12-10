@@ -24,9 +24,37 @@ namespace WpfApp24
         {
             InitializeComponent();
 
-            Department department = new Department("Библиотека", "Главный корпус");
+            RefreshBooks();
+        }
 
-            BooksTable.ItemsSource = department.books;
+        private void RefreshBooks()
+        {
+            BooksTable.ItemsSource = null;
+            BooksTable.ItemsSource = BookStorage.Books;
+        }
+        private void  AddBook_Click(object sender, RoutedEventArgs e)
+        {
+            Window3 window = new Window3();
+            window.ShowDialog();
+
+            RefreshBooks();
+
+        }
+
+        private void EditBook_Click(object sender, RoutedEventArgs e)
+        {
+            Book selectedBook = BooksTable.SelectedItem as Book;
+
+            if (selectedBook == null)
+            {
+                MessageBox.Show("Выберите книгу!");
+                return;
+            }
+
+            Window3 window = new Window3(selectedBook);
+            window.ShowDialog();
+
+            RefreshBooks();
         }
     }
 }

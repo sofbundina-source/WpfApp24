@@ -8,9 +8,9 @@ namespace WpfApp24.Classes
 {
     internal class Book
     {
-        public string Title { get; private set; }
-        public string Description { get; private set; }
-        public string Author { get; private set; }
+        public string Title { get; set; }
+        public string Description { get; set; }
+        public string Author { get; set; }
 
         public Book(string title, string description, string author)
         {

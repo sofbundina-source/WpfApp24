@@ -16,20 +16,8 @@ namespace WpfApp24.Classes
         {
             Name = name;
             Address = address;
+            books = BookStorage.Books;
 
-            books = new List<Book>();
-
-            books.Add(new Book("Мастер и Маргарита",
-                "Роман о добре и зле", "Булгаков"));
-
-            books.Add(new Book("Война и мир",
-                "Роман о войне и жизни", "Толстой"));
-
-            books.Add(new Book("Отцы и дети",
-                "Роман о поколениях", "Тургенев"));
-
-            books.Add(new Book("Преступление и наказание",
-                "Роман о преступлении", "Достоевский"));
         }
     }
 }

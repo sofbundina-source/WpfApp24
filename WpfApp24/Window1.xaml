@@ -9,14 +9,24 @@
     
     <StackPanel Margin="20">
 
-        <TextBlock Text="Таблица книг"
+        <TextBlock Text="Управление книгами"
                    FontSize="25"
                    FontWeight="Bold"
                    Margin="0,0,0,20"/>
 
         <DataGrid x:Name="BooksTable"
-                  Height="330"
-                  AutoGenerateColumns="True"/>
+                  Height="300"
+                  AutoGenerateColumns="True"
+                  IsReadOnly="True"/>
+
+        <Button Content="Добавить книгу"
+                Height="35"
+                Margin="0,0,0,5"
+                Click="AddBook_Click"/>
+
+        <Button Content="Редактировать книгу"
+                Height="35"
+                Click="EditBook_Click"/>
 
     </StackPanel>
 </Window>

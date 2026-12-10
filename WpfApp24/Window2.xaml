@@ -8,15 +8,18 @@
         Title="Window2" Height="450" Width="800">
     <StackPanel Margin="20">
 
-        <TextBlock Text="Список книг"
+        <TextBlock Text="Каталог книг"
                    FontSize="25"
                    FontWeight="Bold"
                    Margin="0,0,0,20"/>
 
         <ListBox x:Name="BooksList"
                  Height="330"
-                 FontSize="16"
+                 FontSize="15"
                  DisplayMemberPath="Title"/>
+
+        <Button Content="Обновить"
+                Height="40" Margin="0,15,0,0" Click="Update_Click"/>
 
     </StackPanel>
 </Window>

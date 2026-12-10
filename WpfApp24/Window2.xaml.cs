@@ -23,10 +23,21 @@ namespace WpfApp24
         public Window2()
         {
             InitializeComponent();
-            Department department = new Department(
-                "Библиотека", "Главный корпус");
 
-            BooksList.ItemsSource = department.books;
+            UpdateBooks();
+        }
+
+        private void UpdateBooks()
+        {
+            BooksList.ItemsSource = null;
+            BooksList.ItemsSource = BookStorage.Books;
+        }
+
+        private void Update_Click(object sender, RoutedEventArgs e)
+        {
+            UpdateBooks();
+
+            MessageBox.Show("Список книг обновлён!");
         }
     }
 }

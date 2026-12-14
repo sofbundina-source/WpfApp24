@@ -11,10 +11,6 @@ namespace WpfApp24.Classes
     {
         public override void LogIn()
         {
-            Window2 window = new Window2();
-            window.Show();
-
-            Application.Current.MainWindow.Hide();
         }
     }
 }

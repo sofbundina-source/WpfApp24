@@ -28,6 +28,11 @@
                 Height="35"
                 Click="EditBook_Click"/>
 
+        <Button Content="Изменить пароль"
+                Height="35"
+                Margin="0,10,0,0"
+                Click="ChangePassword_Click"/>
+
     </StackPanel>
 </Window>
 

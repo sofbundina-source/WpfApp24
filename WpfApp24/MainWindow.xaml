@@ -17,12 +17,12 @@
                    HorizontalAlignment="Center"
                    Margin="0,0,0,25"/>
 
-        <TextBlock Text="Введите логин"/>
+        <TextBlock Text="Логин"/>
         <TextBox x:Name="LoginBox"
                  Height="35"
                  Margin="0,5,0,15"/>
 
-        <TextBlock Text="Введите пароль"/>
+        <TextBlock Text="Пароль"/>
         <PasswordBox x:Name="PasswordBox"
                      Height="35"
                      Margin="0,5,0,20"/>
@@ -31,10 +31,10 @@
                 Height="40"
                 Click="Login_Click"/>
 
-        <TextBlock x:Name="ResultText"
-                   FontSize="15"
-                   HorizontalAlignment="Center"
-                   Margin="0,20,0,0"/>
+        <Button Content="Регистрация"
+                Height="40"
+                Margin="0,10,0,0"
+                Click="Register_Click"/>
 
     </StackPanel>
 </Window>

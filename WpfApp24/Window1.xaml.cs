@@ -20,9 +20,12 @@ namespace WpfApp24
     /// </summary>
     public partial class Window1 : Window
     {
-        public Window1()
+        AccountData currentUser;
+        public Window1(AccountData user)
         {
             InitializeComponent();
+
+            currentUser = user;
 
             RefreshBooks();
         }
@@ -38,7 +41,6 @@ namespace WpfApp24
             window.ShowDialog();
 
             RefreshBooks();
-
         }
 
         private void EditBook_Click(object sender, RoutedEventArgs e)
@@ -56,5 +58,13 @@ namespace WpfApp24
 
             RefreshBooks();
         }
+        private void ChangePassword_Click(object sender, RoutedEventArgs e)
+
+        {
+            Window5 window = new Window5(currentUser);
+            window.ShowDialog();
+        }
+
     }
+
 }

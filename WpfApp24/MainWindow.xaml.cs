@@ -9,47 +9,47 @@ namespace WpfApp24
     /// </summary>
     public partial class MainWindow : Window
     {
+        List<AccountData> users;
         public MainWindow()
         {
             InitializeComponent();
 
-            List <Book> savedBooks = BookFileManager.LoadBooks();
+            users = AccountFileManager.LoadUsers();
 
-            if (savedBooks != null)
+            if (users.Count == 0)
             {
-                BookStorage.Books.Clear();
-                BookStorage.Books.AddRange(savedBooks);
+                users.Add(new AccountData("Сотрудник", "employee", "123", "Employee"));
+                AccountFileManager.SaveUsers(users);
             }
         }
         private void Login_Click(object sender, RoutedEventArgs e)
         {
-            List<User> users = new List<User>();
-
-            users.Add(new Employeer
-            {
-                Name = "Сотрудник",
-                Login = "employee",
-                Password = "123"
-            });
-
-            users.Add(new Client
-            {
-                Name = "Клиент",
-                Login = "client",
-                Password = "123"
-            });
-
-            foreach (User user in users)
+            foreach (AccountData user in users)
             {
                 if (LoginBox.Text == user.Login &&
                     PasswordBox.Password == user.Password)
                 {
-                    user.LogIn();
+                    if (user.Role == "Employee")
+                    {
+                        Window1 window = new Window1(user);
+                        window.Show();
+                    }
+                    else
+                    {
+                        Window2 window = new Window2(user);
+                        window.Show();
+                    }
+                    Hide();
                     return;
                 }
             }
-
             MessageBox.Show("Неверный логин или пароль!");
+        }
+        private void Register_Click(object sender, RoutedEventArgs e)
+        {
+            Window4 window = new Window4();
+            window.ShowDialog();
+            users = AccountFileManager.LoadUsers();
         }
     }
 }

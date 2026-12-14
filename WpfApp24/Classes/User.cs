@@ -16,4 +16,3 @@ namespace WpfApp24.Classes
         }
     }
 }
-

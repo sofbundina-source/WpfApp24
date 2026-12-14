@@ -1,16 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+﻿using System.Windows;
 using WpfApp24.Classes;
 
 namespace WpfApp24
@@ -60,10 +48,18 @@ namespace WpfApp24
                 selectedBook.Description = DescriptionBox.Text;
                 selectedBook.Author = AuthorBox.Text;
             }
+            try
+            {
+                BookFileManager.SaveBooks(BookStorage.Books);
 
-            MessageBox.Show("Изменения сохранены!");
+                MessageBox.Show("Изменения сохранены!");
 
-            Close();
+                Close();
+            }
+            catch
+            {
+                MessageBox.Show("Ошибка сохранения файла!");
+            }
         }
     }
 }
